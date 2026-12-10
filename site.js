@@ -18,9 +18,12 @@ if(shut){const d=[.18,.02,.3,.1,.24,0,.36,.14,.06,.28];shut.querySelectorAll('i'
 const us=$('.us');
 if(us&&!RM&&innerWidth>700){const go=()=>{try{UnicornStudio.init()}catch(e){}};const sc=document.createElement('script');sc.src='https://cdn.unicorn.studio/v1.2.3/unicornStudio.umd.js';sc.onload=go;document.head.appendChild(sc)}
 
+// each pinned photo is grouped with the section that slides over it
+$$('.over>.bleed').forEach(bl=>{const nx=bl.nextElementSibling,w=document.createElement('div');w.className='pin';bl.before(w);w.append(bl);if(nx&&!nx.classList.contains('bleed'))w.append(nx)});
+
 // curtain: pinned hero drifts up; pinned photos darken as content slides over; stepped white columns rise
 const hero=$('.hero');
-const pins=[hero,...$$('.over>.bleed')].filter(Boolean);
+const pins=[hero,...$$('.pin>.bleed')].filter(Boolean);
 pins.forEach(pin=>{if(pin.classList.contains('bleed')&&!pin.querySelector('.shade')){const sh=document.createElement('i');sh.className='shade';pin.prepend(sh)}
  const nx=pin===hero?$('.over')&&$('.over').firstElementChild:pin.nextElementSibling;if(!nx||nx.classList.contains('bleed'))return;
  const od=document.createElement('div');od.className='odet';od.setAttribute('aria-hidden','true');const bg=getComputedStyle(nx).backgroundColor;
@@ -42,6 +45,7 @@ const cu=$('.cur');
 if(cu&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM){let x=-99,y=-99,cx=-99,cy=-99;
  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;cu.classList.add('on');cu.classList.toggle('big',!!e.target.closest('.wc,.uc,.row3 a'))},{passive:true});
  document.addEventListener('pointerleave',()=>cu.classList.remove('on'));
+ addEventListener('scroll',()=>{const el=document.elementFromPoint(x,y);cu.classList.toggle('big',!!(el&&el.closest('.wc,.uc,.row3 a')))},{passive:true});
  (function f(){requestAnimationFrame(f);cx+=(x-cx)*.22;cy+=(y-cy)*.22;cu.style.transform=`translate(${cx}px,${cy}px)`})()}
 
 // reveal on scroll
@@ -61,7 +65,7 @@ $$('.tc').forEach(el=>{el.querySelector('.fill').style.transform='scaleX(0)';to.
 const mn=$('.mnav');if(mn){$('.mbtn').onclick=()=>mn.classList.add('open');mn.querySelector('button').onclick=()=>mn.classList.remove('open');mn.querySelectorAll('a').forEach(a=>a.onclick=()=>mn.classList.remove('open'))}
 
 // parallax for photos that are not pinned (case studies)
-const bl=$$('.bleed img').filter(im=>!im.parentNode.parentNode.classList.contains('over'));
+const bl=$$('.bleed img').filter(im=>!im.closest('.pin'));
 if(bl.length&&!RM){let tick=false;const par=()=>{tick=false;const h=innerHeight;bl.forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const p=(r.top+r.height/2-h/2)/(h+r.height);im.style.transform=`translateY(${p*-18}%)`})};addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(par)}},{passive:true});par()}
 
 // lanyard: pendulum you can drag

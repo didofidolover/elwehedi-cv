@@ -135,8 +135,8 @@ p{margin:0;font-family:Manrope,Inter,sans-serif}a{color:inherit;text-decoration:
 /* full-bleed parallax */
 .bleed{position:relative;height:clamp(380px,62vw,860px);overflow:hidden;margin-top:110px}
 .bleed img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;will-change:transform}
-.over>.bleed{position:sticky;top:0;z-index:1;height:100svh;margin-top:0}
-.over>.bleed img{inset:0;height:100%}
+.pin>.bleed{position:sticky;top:0;z-index:1;height:100svh;margin-top:0}
+.pin>.bleed img{inset:0;height:100%}
 .bleed .shade{position:absolute;inset:0;z-index:1;background:#000;opacity:0;pointer-events:none}
 .bleed .cap{position:absolute;left:clamp(18px,2.8vw,40px);bottom:24px;z-index:2;color:#fff;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);padding:8px 14px;border-radius:99px;font-size:13px;font-weight:500}
 
@@ -207,10 +207,10 @@ p{margin:0;font-family:Manrope,Inter,sans-serif}a{color:inherit;text-decoration:
 /* 3d carousel */
 .cv{padding-bottom:40px}
 .cv .h2{margin:22px 0 22px}
-.stage{position:relative;z-index:0;width:100vw;margin-left:calc(50% - 50vw);height:clamp(520px,56vw,900px);margin-top:clamp(-430px,-24vw,-200px);perspective:clamp(520px,42vw,760px);overflow:hidden;cursor:grab}
+.stage{position:relative;z-index:0;width:100vw;margin-left:calc(50% - 50vw);height:clamp(560px,66vw,1050px);margin-top:clamp(-430px,-24vw,-200px);perspective:clamp(520px,42vw,760px);overflow:hidden;cursor:grab}
 .cv .center{position:relative;z-index:1;pointer-events:none}.cv .center>*{pointer-events:auto}
 .cv .center .h2,.cv .center .lead{text-shadow:0 0 30px #fff,0 0 60px #fff}
-.ring{position:absolute;left:50%;top:71%;width:0;height:0;transform-style:preserve-3d}
+.ring{position:absolute;left:50%;top:62%;width:0;height:0;transform-style:preserve-3d}
 .ring div{position:absolute;width:clamp(150px,15vw,250px);height:clamp(220px,22vw,360px);left:calc(clamp(150px,15vw,250px)/-2);top:calc(clamp(220px,22vw,360px)/-2);border-radius:14px;overflow:hidden;backface-visibility:hidden;background:#eee;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
 .ring img{width:100%;height:100%;object-fit:cover}
 @media(max-width:700px){.stage{height:420px;margin-top:-60px;perspective:420px}}
@@ -232,9 +232,10 @@ p{margin:0;font-family:Manrope,Inter,sans-serif}a{color:inherit;text-decoration:
 .uc .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--e)}
 .uc .im img{transition:transform .9s var(--e),filter .9s var(--e)}.uc:hover .im img{transform:scale(1.1);filter:blur(3px)}
 .uc .im .status{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92)}
-.uc .im.film{display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff;background:radial-gradient(90% 80% at 70% 20%,#a2471a,#2a0d04 55%,#070605)}
+.uc .im.film{color:#fff;background:#070605}
+.uc .im.film small{position:absolute;left:14px;bottom:12px;font-size:12px;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.5);backdrop-filter:blur(6px)}
 .uc .im.film b{font-size:30px;font-weight:700;letter-spacing:-.02em}.uc .im.film small{opacity:.7}
-.uc .im.film i{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-style:normal}
+.uc .im.film i{position:absolute;z-index:1;top:16px;right:16px;width:46px;height:46px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-style:normal}
 .uc h4{font-size:21px;margin-top:16px;letter-spacing:-.03em}.uc p{color:var(--mut);font-size:14px;margin-top:6px}
 .uc .d{font-size:12.5px;color:var(--acc);font-weight:600;margin-top:14px;display:block}
 @media(max-width:1000px){.up-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -352,7 +353,10 @@ form.fm::before{content:"";position:absolute;top:0;left:-20px;width:20px;height:
 /* ---- Framer parity layer ---- */
 .cert,.big-p,.jr .q,.stats b{font-family:Inter,sans-serif}
 /* curtain: content slides over the pinned hero and pinned photos */
-.over{position:relative;z-index:2}
+.over{position:relative;z-index:2;background:var(--bg)}
+.pin{position:relative;background:var(--bg)}
+.pin>section,.pin>div:not(.bleed){position:relative;z-index:2;background:var(--bg)}
+.pin>section.soft{background:var(--soft)}
 .over>section,.over>.lmq,.over>.sec,.over>div:not(.bleed){position:relative;z-index:2;background:var(--bg)}
 .over>section.soft{background:var(--soft)}
 .over>.sec{background:var(--bg)}

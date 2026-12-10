@@ -116,8 +116,8 @@ p{margin:0;font-family:Manrope,Inter,sans-serif}a{color:inherit;text-decoration:
 .lmq{margin-top:90px;border-block:1px solid var(--line);overflow:hidden;display:flex}
 .lmq .t{display:flex;flex:none;animation:mq 40s linear infinite}
 .lmq .t div{width:clamp(170px,14vw,230px);height:130px;display:grid;place-items:center;border-right:1px solid var(--line);padding:24px}
-.lmq img{max-height:72px;max-width:100%;object-fit:contain;filter:grayscale(1) contrast(1.2);opacity:.92;transition:filter .3s,opacity .3s}
-.lmq div:hover img{filter:none;opacity:1}
+.lmq img{max-height:76px;max-width:100%;object-fit:contain;transition:transform .4s var(--e)}
+.lmq div:hover img{transform:scale(1.06)}
 @keyframes mq{to{transform:translateX(-100%)}}
 .lmq:hover .t{animation-play-state:paused}
 
@@ -406,3 +406,9 @@ body:has(.home-hero)>.redbar{transform:scaleX(0);animation:bar 2.4s cubic-bezier
 .cur.on{opacity:1}.cur.big{width:100px;height:100px;margin:-50px 0 0 -50px}.cur.big i{transform:scale(1)}
 @media (hover:none),(pointer:coarse){.cur{display:none}}
 @media (prefers-reduced-motion:reduce){.shut{display:none}.js .home-hero~.over .lan,.js .home-hero .yr,.js .home-hero .hint,.js .home-hero .hdr,.js .home-hero .hdr .logo{opacity:1;transform:none}.split .ch{opacity:1;filter:none;transform:none}}
+
+/* toolkit groups */
+.tcg{padding:16px 18px;align-items:flex-start}.tcg img{flex:none}.tcg small{display:block;line-height:1.45;margin-top:3px}
+.tcg .ai{width:40px;height:40px;flex:none;border-radius:8px;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:20px}
+/* breathing room above a pinned photo, as on Framer */
+.over>.pin:has(>.bleed:not([style*="margin-top:0"])){padding-top:110px}

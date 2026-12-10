@@ -59,7 +59,7 @@ $$('[data-n]').forEach(el=>co.observe(el));
 
 // toolkit bars
 const to=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const f=e.target.querySelector('.fill');f.style.transform=`scaleX(${e.target.dataset.p/100})`;to.unobserve(e.target)}}),{threshold:.3});
-$$('.tc').forEach(el=>{el.querySelector('.fill').style.transform='scaleX(0)';to.observe(el)});
+$$('.tc').forEach(el=>{const f=el.querySelector('.fill');if(!f)return;f.style.transform='scaleX(0)';to.observe(el)});
 
 // mobile nav
 const mn=$('.mnav'),mb=$('.mbtn');

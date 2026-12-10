@@ -62,7 +62,12 @@ const to=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const 
 $$('.tc').forEach(el=>{el.querySelector('.fill').style.transform='scaleX(0)';to.observe(el)});
 
 // mobile nav
-const mn=$('.mnav');if(mn){$('.mbtn').onclick=()=>mn.classList.add('open');mn.querySelector('button').onclick=()=>mn.classList.remove('open');mn.querySelectorAll('a').forEach(a=>a.onclick=()=>mn.classList.remove('open'))}
+const mn=$('.mnav'),mb=$('.mbtn');
+if(mn&&mb){mn.setAttribute('role','dialog');mn.setAttribute('aria-modal','true');mn.inert=true;mb.setAttribute('aria-expanded','false');
+ const open=()=>{mn.classList.add('open');mn.inert=false;mb.setAttribute('aria-expanded','true');mn.querySelector('a').focus()};
+ const close=()=>{mn.classList.remove('open');mn.inert=true;mb.setAttribute('aria-expanded','false');mb.focus()};
+ mb.onclick=open;mn.querySelector('button').onclick=close;mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mn.classList.remove('open');mn.inert=true}));
+ addEventListener('keydown',e=>{if(!mn.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='Tab'){const f=[...mn.querySelectorAll('a,button')],a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}})}
 
 // parallax for photos that are not pinned (case studies)
 const bl=$$('.bleed img').filter(im=>!im.closest('.pin'));
@@ -99,5 +104,5 @@ $$('form.fm').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();cons
  const href=`mailto:h.elwehedi43@gmail.com?subject=${encodeURIComponent('Project enquiry from '+n)}&body=${encodeURIComponent(m+'\n\n'+n+' · '+em)}`;
  f.querySelector('.ok').textContent='Opening your email app… If nothing opens, write to h.elwehedi43@gmail.com';location.href=href}));
 
-const y=$('#yr');if(y)y.textContent=Math.max(2027,new Date().getFullYear());
+const y=$('#yr');if(y)y.textContent=new Date().getFullYear();
 }

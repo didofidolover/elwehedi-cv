@@ -1,6 +1,48 @@
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// fixed layers must live outside the transformed hero
+$$('.redbar,.mnav').forEach(el=>document.body.appendChild(el));
+
+// letter-by-letter blur titles (Framer text effect)
+$$('.split').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(' ');return}const ws=document.createElement('span');ws.className='w';[...w].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.textContent=ch;s.style.animationDelay=(.25+i++*.035)+'s';ws.append(s)});f.append(ws)});c.replaceWith(f)}else if(c.nodeType===1){if(c.classList.contains('ast')){c.classList.add('ch');c.style.animationDelay=(.25+i++*.035)+'s'}else walk(c)}})};h.setAttribute('aria-label',h.textContent);walk(h)});
+
+// ID card drops in with a 3D tilt when it reaches the viewport
+const lc=$('.home-hero~.over .lan');if(lc){new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>lc.classList.add('go'),scrollY<50?1900:0);o.disconnect()}}),{threshold:.25}).observe(lc)}
+
+// home intro: shutter rows leave in a staggered order
+const shut=$('.shut');
+if(shut){const d=[.18,.02,.3,.1,.24,0,.36,.14,.06,.28];shut.querySelectorAll('i').forEach((r,k)=>r.style.setProperty('--d',d[k]+'s'));setTimeout(()=>shut.remove(),3200)}
+
+// Unicorn Studio "Liquid" layer over the hero portrait (same scene as the Framer site)
+const us=$('.us');
+if(us&&!RM&&innerWidth>700){const go=()=>{try{UnicornStudio.init()}catch(e){}};const sc=document.createElement('script');sc.src='https://cdn.unicorn.studio/v1.2.3/unicornStudio.umd.js';sc.onload=go;document.head.appendChild(sc)}
+
+// curtain: pinned hero drifts up; pinned photos darken as content slides over; stepped white columns rise
+const hero=$('.hero');
+const pins=[hero,...$$('.over>.bleed')].filter(Boolean);
+pins.forEach(pin=>{if(pin.classList.contains('bleed')&&!pin.querySelector('.shade')){const sh=document.createElement('i');sh.className='shade';pin.prepend(sh)}
+ const nx=pin===hero?$('.over')&&$('.over').firstElementChild:pin.nextElementSibling;if(!nx||nx.classList.contains('bleed'))return;
+ const od=document.createElement('div');od.className='odet';od.setAttribute('aria-hidden','true');const bg=getComputedStyle(nx).backgroundColor;
+ for(let k=0;k<5;k++){const c=document.createElement('i');c.style.background=bg;od.append(c)}nx.prepend(od);nx._od=od});
+const F=[.096,.132,.216,.12,.06];
+if(!RM){let tick=false;const cur=()=>{tick=false;const h=innerHeight,y=scrollY;
+ if(hero&&y<hero.offsetHeight*1.5)hero.style.transform=`translateY(${-y*.2}px)`;
+ pins.forEach(pin=>{const nx=pin===hero?$('.over').firstElementChild:pin.nextElementSibling;if(!nx)return;const r=nx.getBoundingClientRect();
+  if(nx._od){const p=Math.max(0,Math.min(y,h-r.top));if(r.top<h*1.6&&r.bottom>-200)nx._od.querySelectorAll('i').forEach((c,k)=>c.style.transform=`translateY(${-p*F[k]}px)`)}
+  const sh=pin.querySelector&&pin.querySelector('.shade');if(sh){const k=Math.min(1,Math.max(0,1-r.top/h));sh.style.opacity=(k*.55).toFixed(3)}})};
+ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(cur)}},{passive:true});addEventListener('resize',cur);cur()}
+
+// stacking project cards (rows pin under the header and the next row slides over)
+const stackTop=()=>$$('.grid2.stack').forEach(g=>{const cols=getComputedStyle(g).gridTemplateColumns.split(' ').length;[...g.querySelectorAll('.wc:not(.hide)')].forEach((c,i)=>c.style.top=(70+(Math.floor(i/cols)%2)*40)+'px')});
+$$('.grid2').forEach(g=>{if(g.querySelectorAll('.wc').length>2)g.classList.add('stack')});stackTop();addEventListener('resize',stackTop);
+
+// custom cursor: red dot, grows into an arrow over projects
+const cu=$('.cur');
+if(cu&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM){let x=-99,y=-99,cx=-99,cy=-99;
+ addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;cu.classList.add('on');cu.classList.toggle('big',!!e.target.closest('.wc,.uc,.row3 a'))},{passive:true});
+ document.addEventListener('pointerleave',()=>cu.classList.remove('on'));
+ (function f(){requestAnimationFrame(f);cx+=(x-cx)*.22;cy+=(y-cy)*.22;cu.style.transform=`translate(${cx}px,${cy}px)`})()}
 
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
@@ -18,8 +60,8 @@ $$('.tc').forEach(el=>{el.querySelector('.fill').style.transform='scaleX(0)';to.
 // mobile nav
 const mn=$('.mnav');if(mn){$('.mbtn').onclick=()=>mn.classList.add('open');mn.querySelector('button').onclick=()=>mn.classList.remove('open');mn.querySelectorAll('a').forEach(a=>a.onclick=()=>mn.classList.remove('open'))}
 
-// parallax bleeds
-const bl=$$('.bleed img');
+// parallax for photos that are not pinned (case studies)
+const bl=$$('.bleed img').filter(im=>!im.parentNode.parentNode.classList.contains('over'));
 if(bl.length&&!RM){let tick=false;const par=()=>{tick=false;const h=innerHeight;bl.forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const p=(r.top+r.height/2-h/2)/(h+r.height);im.style.transform=`translateY(${p*-18}%)`})};addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(par)}},{passive:true});par()}
 
 // lanyard: pendulum you can drag
@@ -46,7 +88,7 @@ $$('.slider').forEach(s=>{const t=s.querySelector('.sl-t');s.querySelectorAll('[
 
 // work filters
 const fl=$('.flt');
-if(fl){fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const k=b.dataset.k;$$('#wg .wc').forEach(c=>c.classList.toggle('hide',k!=='all'&&!c.dataset.c.split(' ').includes(k)))})}
+if(fl){fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const k=b.dataset.k;$$('#wg .wc').forEach(c=>c.classList.toggle('hide',k!=='all'&&!c.dataset.c.split(' ').includes(k)));stackTop()})}
 
 // contact form: opens the visitor's email app with the message filled in
 $$('form.fm').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f),n=d.get('name')||'',m=d.get('message')||'',em=d.get('email')||'';

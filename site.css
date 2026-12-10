@@ -210,7 +210,7 @@ p{margin:0;font-family:Manrope,Inter,sans-serif}a{color:inherit;text-decoration:
 .stage{position:relative;z-index:0;width:100vw;margin-left:calc(50% - 50vw);height:clamp(520px,56vw,900px);margin-top:clamp(-430px,-24vw,-200px);perspective:clamp(520px,42vw,760px);overflow:hidden;cursor:grab}
 .cv .center{position:relative;z-index:1;pointer-events:none}.cv .center>*{pointer-events:auto}
 .cv .center .h2,.cv .center .lead{text-shadow:0 0 30px #fff,0 0 60px #fff}
-.ring{position:absolute;left:50%;top:64%;width:0;height:0;transform-style:preserve-3d}
+.ring{position:absolute;left:50%;top:71%;width:0;height:0;transform-style:preserve-3d}
 .ring div{position:absolute;width:clamp(150px,15vw,250px);height:clamp(220px,22vw,360px);left:calc(clamp(150px,15vw,250px)/-2);top:calc(clamp(220px,22vw,360px)/-2);border-radius:14px;overflow:hidden;backface-visibility:hidden;background:#eee;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
 .ring img{width:100%;height:100%;object-fit:cover}
 @media(max-width:700px){.stage{height:420px;margin-top:-60px;perspective:420px}}

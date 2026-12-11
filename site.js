@@ -26,7 +26,7 @@ const hero=$('.hero');
 const pins=[hero,...$$('.pin>.bleed')].filter(Boolean);
 pins.forEach(pin=>{if(pin.classList.contains('bleed')&&!pin.querySelector('.shade')){const sh=document.createElement('i');sh.className='shade';pin.prepend(sh)}
  const nx=pin===hero?$('.over')&&$('.over').firstElementChild:pin.nextElementSibling;if(!nx||nx.classList.contains('bleed'))return;
- const od=document.createElement('div');od.className='odet';od.setAttribute('aria-hidden','true');const bg=getComputedStyle(nx).backgroundColor;
+ const od=document.createElement('div');od.className='odet';od.setAttribute('aria-hidden','true');const bg=nx.classList.contains('soft')?'var(--soft)':'var(--bg)';
  for(let k=0;k<5;k++){const c=document.createElement('i');c.style.background=bg;od.append(c)}nx.prepend(od);nx._od=od});
 const F=[.096,.132,.216,.12,.06];
 if(!RM){let tick=false;const cur=()=>{tick=false;const h=innerHeight,y=scrollY;

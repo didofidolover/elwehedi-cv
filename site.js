@@ -178,4 +178,11 @@ $$('.tabs[role=tablist]').forEach(tl=>{const tabs=[...tl.querySelectorAll('[role
 
 // toolkit filter: highlight one group, dim the rest
 const tf=$('.tk-filt');if(tf){const gs=$$('.tkg');tf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.g;tf.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));gs.forEach(x=>{x.classList.toggle('dim',g!=='all'&&x.dataset.g!==g);x.classList.toggle('hl',g!=='all'&&x.dataset.g===g)});if(g!=='all'){const t=gs.find(x=>x.dataset.g===g);t&&t.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'})}})}
+
+// theme toggle (dark by default, remembered per browser)
+const setTheme=t=>{document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}
+ $$('.thm').forEach(b=>{b.setAttribute('aria-label',t==='light'?'Switch to dark mode':'Switch to light mode');b.setAttribute('aria-pressed',t==='light')});
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#ffffff':'#09090a'};
+setTheme(document.documentElement.getAttribute('data-theme')==='light'?'light':'dark');
+document.addEventListener('click',e=>{const b=e.target.closest('.thm');if(!b)return;setTheme(document.documentElement.getAttribute('data-theme')==='light'?'dark':'light')});
 }

@@ -481,3 +481,94 @@ body:has(.home-hero)>.redbar{transform:scaleX(0);animation:bar 2.4s cubic-bezier
 .lb .x{top:16px;right:16px}.lb .pv{left:14px;top:50%;transform:translateY(-50%)}.lb .nx{right:14px;top:50%;transform:translateY(-50%)}
 .lb button:hover,.lb button:focus-visible{background:var(--acc);border-color:var(--acc)}
 @media(max-width:700px){.lb{padding:60px 12px}.lb .pv,.lb .nx{top:auto;bottom:50px;transform:none}}
+
+/* ===================== CINEMATIC DARK THEME (v2) ===================== */
+:root{--bg:#09090a;--soft:#0f0f11;--card:#141416;--card2:#1a1a1d;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--ink:#f2f0eb;--ink2:#e8e6e1;--mut:#9b988f;--mut2:#76736d;--acc-soft:rgba(249,69,44,.12);--glow:0 0 0 1px rgba(249,69,44,.35),0 30px 80px -30px rgba(249,69,44,.35)}
+html{color-scheme:dark}
+::selection{background:var(--acc);color:#fff}
+/* film grain */
+body::after{content:"";position:fixed;inset:-50%;z-index:85;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}}
+/* ambient light behind content */
+.over{background:radial-gradient(1200px 600px at 85% 0%,rgba(249,69,44,.07),transparent 60%),var(--bg)}
+.sh::before{color:#555}
+/* neutral chips + buttons */
+.tag{background:var(--card2);color:var(--ink)}
+.status{background:rgba(60,196,26,.12);color:#8ee36b;border:1px solid rgba(60,196,26,.25)}
+.dots b{background:#333}
+.btn{background:var(--card2);border-color:var(--line2);color:var(--ink)}
+.btn.ghost:hover{background:#222;color:var(--ink)}
+.btn.w{background:#fff;color:#09090a}
+.hdr .btn{background:#fff;color:#09090a}
+.mbtn{background:#fff}.mbtn span,.mbtn span::before,.mbtn span::after{background:#09090a}
+.mnav{background:#050506}
+/* header gains a glass bar once you scroll */
+/* soft sections */
+.soft{background:var(--soft)}
+/* ID card stays a light physical card */
+.idc .in{background:#f6f5f2;color:#09090a}.idc .in *{border-color:#e3e1dc}
+.idc .in .mut,.idc .in p{color:#5f5c57}
+/* approach cards */
+.ap{background:linear-gradient(180deg,var(--card2),var(--card));border-color:var(--line)}
+.ap:hover{box-shadow:var(--glow);border-color:transparent}
+/* work cards */
+.wc{background:var(--card);border-color:var(--line);transition:border-color .4s,box-shadow .6s var(--e),transform .6s var(--e)}
+.wc:hover{border-color:transparent;box-shadow:var(--glow)}
+.wc .im{border-radius:12px;overflow:hidden}
+.wc .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));pointer-events:none;opacity:.8;transition:opacity .5s}
+.wc:hover .im::after{opacity:1}
+/* services list hover */
+.si:hover{background:var(--card2)}
+.bc{background:var(--card)}
+/* film card play */
+.uc .im.film i{background:var(--acc);color:#fff}
+/* forms */
+.fm input,.fm textarea{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.fm input::placeholder,.fm textarea::placeholder{color:#6d6a64}
+.fm button{background:#fff;color:#09090a}.fm button:hover{background:var(--acc);color:#fff}
+/* footer */
+.ftr .box{background:linear-gradient(180deg,#121214,#0c0c0d);border-color:var(--line)}
+.ftr nav,.ftr nav a,.ftr .bot{border-color:var(--line)!important}
+.ftr .sc{color:#6f6c66}
+/* sliders */
+.sl-t figure{background:var(--card);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.sl-n button{background:var(--card2);color:var(--ink);border-color:var(--line2)}
+.sl-n button:hover{background:var(--acc);border-color:var(--acc)}
+/* toolkit */
+.tc img,.tcg .ai{background:#fff}
+.tc .pc{background:var(--card2);color:var(--ink)}
+/* filters */
+.flt button{background:transparent;border-color:var(--line2);color:var(--mut);transition:color .3s,border-color .3s,background .3s}
+.flt button:hover{color:var(--ink);border-color:var(--ink)}
+.flt button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+/* case pages */
+.kv div{background:var(--card);border:1px solid var(--line)}
+.gal figure{background:var(--card);border:1px solid var(--line)}
+.gal figure figcaption{color:var(--mut)}
+.steps li{background:var(--card);border:1px solid var(--line)}
+.outc{background:linear-gradient(90deg,rgba(249,69,44,.14),rgba(249,69,44,.03))}
+.flow li{background:var(--card2)}
+/* dropdown */
+.ddm{background:rgba(18,18,20,.96);color:var(--ink);border:1px solid var(--line2);backdrop-filter:blur(14px)}
+.hdr nav .ddm a:hover,.hdr nav .ddm a:focus-visible{background:rgba(255,255,255,.06)}
+/* logos on dark: white plates */
+.lmq{background:var(--bg)}
+.lmq img{filter:none}
+/* hero: cinematic vignette and letterbox fade */
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55)),linear-gradient(180deg,rgba(0,0,0,.35),transparent 22%,transparent 60%,rgba(0,0,0,.7))}
+.hero>.wrap,.hero>.hdr{position:relative;z-index:3}
+.cs-h{height:100svh;max-height:1100px}
+/* bigger, tighter display headings */
+.h2{letter-spacing:-.055em}
+/* image reveal: slow cinematic zoom-out when entering */
+.gal figure img,.wc .im img{transition:transform 1.2s var(--e),filter .6s}
+.gal figure.in img{animation:kenin 1.6s var(--e) both}
+@keyframes kenin{from{transform:scale(1.08)}to{transform:scale(1)}}
+/* scrollbar */
+html{scrollbar-color:#2a2a2d var(--bg)}
+.lmq{border:0;gap:0}
+.lmq .t div{border-right:0;background:#f3f2ee;margin:14px 7px;border-radius:14px;height:104px}
+.si{background:var(--card);border-color:var(--line)}
+.si:hover{background:var(--card2);border-color:var(--line2)}
+.pmq img{background:#f3f2ee;border-radius:14px;padding:12px 18px;height:clamp(64px,6vw,92px);max-width:190px}

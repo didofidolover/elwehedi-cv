@@ -1,0 +1,8 @@
+/* TEAM */
+Designer: Hamdi Elwehedi
+Site: https://elwehedi.cv
+Location: Dubai, United Arab Emirates
+
+/* SITE */
+Last update: 2026-12-11
+Standards: HTML5, CSS3

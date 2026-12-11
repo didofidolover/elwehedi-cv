@@ -795,3 +795,5 @@ body:has(.home-hero)>.redbar{animation-duration:1.1s}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{padding:8px 14px;border-radius:99px;border:1px solid var(--line2);font-size:13.5px;color:var(--ink2);background:rgba(255,255,255,.02)}
 @media(max-width:1000px){.tk-grid,.tk-extra,.tk-head{grid-template-columns:1fr}}
+.tm.lg{background:#f3f2ee;box-shadow:none}.tm.lg img{width:26px;height:26px;object-fit:contain}
+.tm.lg.dk{background:#011a6a}

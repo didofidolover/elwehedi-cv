@@ -446,3 +446,4 @@ body:has(.home-hero)>.redbar{transform:scaleX(0);animation:bar 2.4s cubic-bezier
 .hacts{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}.hacts a{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:500;padding:10px 16px;border-radius:99px;background:#fff;color:var(--ink);transition:background .3s,color .3s}.hacts a+a{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}.hacts a:hover{background:var(--acc);color:#fff}.hacts i{font-style:normal}
 @media(max-width:760px){.hacts{justify-content:flex-start}}
 .home-hero .hero-row .hint{max-width:380px}.hacts{flex-wrap:nowrap}@media(max-width:420px){.hacts{flex-wrap:wrap}}
+.tl li small{display:block;font-size:12.5px;color:var(--mut);margin-top:4px;font-weight:400;line-height:1.45;max-width:46ch}

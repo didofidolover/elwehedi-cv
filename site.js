@@ -97,7 +97,11 @@ $$('.slider').forEach(s=>{const t=s.querySelector('.sl-t');s.querySelectorAll('[
 
 // work filters
 const fl=$('.flt');
-if(fl){fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const k=b.dataset.k;$$('#wg .wc').forEach(c=>c.classList.toggle('hide',k!=='all'&&!c.dataset.c.split(' ').includes(k)));stackTop()})}
+const fcount=$('.fcount');
+const applyF=(k,push)=>{const b=fl.querySelector(`button[data-k="${k}"]`)||fl.querySelector('button[data-k="all"]');k=b.dataset.k;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));let n=0;$$('#wg .wc').forEach(c=>{const on=k==='all'||c.dataset.c.split(' ').includes(k);c.classList.toggle('hide',!on);if(on)n++});if(fcount)fcount.textContent=k==='all'?`${n} projects`:`${n} projects in ${b.textContent}`;if(push)history.replaceState(null,'',k==='all'?location.pathname:'#'+k);stackTop()};
+if(fl){addEventListener('hashchange',()=>{applyF(location.hash.slice(1));$('#wg').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
+ requestAnimationFrame(()=>{applyF(location.hash.slice(1));if(location.hash.length>1)setTimeout(()=>{const y=fl.getBoundingClientRect().top+scrollY-110;scrollTo({top:y,behavior:'auto'})},300)});
+ fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;applyF(b.dataset.k,true)})}
 
 // contact form: opens the visitor's email app with the message filled in
 $$('form.fm').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f),n=d.get('name')||'',m=d.get('message')||'',em=d.get('email')||'';
@@ -105,4 +109,15 @@ $$('form.fm').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();cons
  f.querySelector('.ok').textContent='Opening your email app… If nothing opens, write to h.elwehedi43@gmail.com';location.href=href}));
 
 const y=$('#yr');if(y)y.textContent=new Date().getFullYear();
+
+// work dropdown (desktop) and accordion (mobile)
+$$('.dd').forEach(d=>{const b=d.querySelector('.ddb');
+ const set=o=>{d.classList.toggle('open',o);d.classList.toggle('shut',!o&&d.contains(document.activeElement));b.setAttribute('aria-expanded',o)};
+ b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));
+ d.addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);b.focus()}});
+ d.addEventListener('focusout',e=>{if(!d.contains(e.relatedTarget)){d.classList.remove('open','shut');b.setAttribute('aria-expanded','false')}});
+ d.addEventListener('mouseleave',()=>{d.classList.remove('shut')});
+ d.querySelectorAll('.ddm a').forEach(a=>a.addEventListener('click',()=>{set(false);d.classList.add('shut');setTimeout(()=>d.classList.remove('shut'),400)}))});
+$$('.macb').forEach(b=>{const p=b.nextElementSibling;b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);p.hidden=!o})});
+
 }

@@ -723,3 +723,45 @@ body:has(.home-hero)>.redbar{animation-duration:1.1s}
 .cut-hero .hero-row .hint.l{text-align:left;max-width:460px}
 @media(max-width:760px){.cut-hero>img{max-width:70%;right:0!important;opacity:.4}}
 .hacts a{color:#09090a}.hacts a+a{color:#fff}.hacts a:hover{color:#fff}
+/* contact info with icons */
+.cinfo{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:10px}
+.cinfo li{display:flex;align-items:center;gap:16px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:border-color .3s}
+.cinfo li:hover{border-color:var(--line2)}
+.cinfo .ci{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(249,69,44,.12);color:var(--acc)}
+.cinfo .ci.wa{background:rgba(70,208,31,.12);color:#46d01f}.cinfo .ci.wa svg{width:20px;height:20px}
+.cinfo div{flex:1;min-width:0}
+.cinfo small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.cinfo a,.cinfo span:not(.ci){font-size:16.5px;font-weight:500;color:var(--ink);overflow-wrap:anywhere}
+.cinfo a:hover{color:var(--acc)}
+/* recognition & learning */
+.rg-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end;margin-top:60px}
+.rg-head h3{font-size:clamp(40px,4.6vw,72px);letter-spacing:-.05em;line-height:1}
+.rg-head .lead{margin-top:18px;max-width:560px;font-size:16px}
+.rg-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rg-stats div{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.rg-stats b{display:block;font-size:clamp(32px,3vw,46px);letter-spacing:-.05em;line-height:1}
+.rg-stats span{display:block;margin-top:8px;font-size:13px;color:var(--mut);line-height:1.35}
+.tabs{display:inline-flex;gap:6px;padding:6px;border:1px solid var(--line2);border-radius:99px;margin-top:50px;background:var(--card)}
+.tabs button{border:0;background:transparent;color:var(--mut);font:inherit;font-size:15px;font-weight:500;padding:10px 18px;border-radius:99px;cursor:pointer;transition:background .3s,color .3s}
+.tabs button span{font-size:12px;margin-left:6px;opacity:.7}
+.tabs button[aria-selected=true]{background:var(--acc);color:#fff}
+.certg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:26px}
+.certg[hidden]{display:none}
+.cc{margin:0;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:border-color .35s,box-shadow .5s var(--e),transform .5s var(--e)}
+.cc:hover{border-color:transparent;box-shadow:var(--glow);transform:translateY(-3px)}
+.cc .th{aspect-ratio:4/3;background:#f3f2ee;display:grid;place-items:center;overflow:hidden;padding:12px}
+.cc .th img{width:100%;height:100%;object-fit:contain;transition:transform .8s var(--e)}
+.cc:hover .th img{transform:scale(1.04)}
+.cc .th.mono{background:linear-gradient(135deg,#1d1d20,#121214)}
+.cc .th.mono span{font-size:44px;font-weight:600;letter-spacing:-.04em;color:var(--acc);border:1px solid rgba(249,69,44,.35);width:96px;height:96px;border-radius:24px;display:grid;place-items:center}
+.cc figcaption{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cc .iss{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:600}
+.cc b{font-size:17px;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
+.cc small{font-size:13px;color:var(--mut);line-height:1.4}
+.cc .ver{margin-top:auto;padding-top:10px;font-size:13px;font-weight:600;color:var(--ink)}.cc .ver:hover{color:var(--acc)}
+.cc.feat{grid-column:span 2}
+.cc.feat .th{aspect-ratio:16/9}
+.rg-note{margin-top:22px;font-size:14px;color:var(--mut)}.rg-note a{color:var(--ink);border-bottom:1px solid var(--acc)}
+@media(max-width:900px){.rg-head{grid-template-columns:1fr}.cc.feat{grid-column:auto}}
+@media(max-width:520px){.rg-stats{grid-template-columns:1fr 1fr 1fr}.rg-stats div{padding:12px}}
+.cinfo li::before{display:none!important;content:none!important}.cinfo li{padding-left:16px!important}

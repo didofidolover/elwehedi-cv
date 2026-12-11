@@ -126,7 +126,7 @@ $$('.macb').forEach(b=>{const p=b.nextElementSibling;b.addEventListener('click',
 
 
 // lightbox for gallery and certificate images
-const zs=$$('.gal figure img, .rec figure img, .rec .sl-t img');
+const zs=$$('.gal figure img, .rec figure img, .rec .sl-t img, .certg .th img');
 if(zs.length){const lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Image viewer');
  lb.innerHTML='<img alt=""><p></p><button type="button" class="x" aria-label="Close">✕</button><button type="button" class="pv" aria-label="Previous image">←</button><button type="button" class="nx" aria-label="Next image">→</button>';document.body.appendChild(lb);
  const im=lb.querySelector('img'),cap=lb.querySelector('p');let cur=0,last=null;
@@ -171,4 +171,8 @@ const track=ev=>{try{const f=document.createElement('iframe');f.src='/e-'+ev;f.t
 document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';
  if(/Hamdi-Elwehedi-CV\.pdf/.test(h))track('cv');else if(h.startsWith('tel:'))track('call');else if(/wa\.me/.test(h))track('whatsapp');else if(h.startsWith('mailto:'))track('email');else if(a.classList.contains('copy'))track('email-copy');else if(/youtu/.test(h))track('film')},true);
 $$('form.fm').forEach(f=>f.addEventListener('submit',()=>{if(f.querySelector('[aria-invalid="true"]'))return;track('form')}));
+
+// recognition / courses tabs
+$$('.tabs[role=tablist]').forEach(tl=>{const tabs=[...tl.querySelectorAll('[role=tab]')];const sel=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;const pn=document.getElementById(x.getAttribute('aria-controls'));if(pn){pn.hidden=!on;if(on)pn.querySelectorAll('.rv').forEach(r=>r.classList.add('in'))}})};
+ tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];sel(n);n.focus()}})})});
 }

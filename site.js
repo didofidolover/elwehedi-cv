@@ -104,7 +104,11 @@ if(fl){addEventListener('hashchange',()=>{applyF(location.hash.slice(1));$('#wg'
  fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;applyF(b.dataset.k,true)})}
 
 // contact form: opens the visitor's email app with the message filled in
-$$('form.fm').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f),n=d.get('name')||'',m=d.get('message')||'',em=d.get('email')||'';
+$$('form.fm').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+ const chk=[['f-n','Please add your name.'],['f-e','Please add a valid email address.'],['f-m','Please add a short message.']];let bad=null;
+ chk.forEach(([id,msg])=>{const el=f.querySelector('#'+id);if(!el)return;const ok=el.checkValidity()&&el.value.trim();el.setAttribute('aria-invalid',ok?'false':'true');const er=f.querySelector('#e-'+id.slice(2));if(er)er.textContent=ok?'':msg;if(!ok&&!bad)bad=el});
+ if(bad){bad.focus();return}
+ const d=new FormData(f),n=d.get('name')||'',m=d.get('message')||'',em=d.get('email')||'';
  const href=`mailto:h.elwehedi43@gmail.com?subject=${encodeURIComponent('Project enquiry from '+n)}&body=${encodeURIComponent(m+'\n\n'+n+' · '+em)}`;
  f.querySelector('.ok').textContent='Opening your email app… If nothing opens, write to h.elwehedi43@gmail.com';location.href=href}));
 
@@ -120,4 +124,17 @@ $$('.dd').forEach(d=>{const b=d.querySelector('.ddb');
  d.querySelectorAll('.ddm a').forEach(a=>a.addEventListener('click',()=>{set(false);d.classList.add('shut');setTimeout(()=>d.classList.remove('shut'),400)}))});
 $$('.macb').forEach(b=>{const p=b.nextElementSibling;b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);p.hidden=!o})});
 
+
+// lightbox for gallery and certificate images
+const zs=$$('.gal figure img, .rec figure img, .rec .sl-t img');
+if(zs.length){const lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Image viewer');
+ lb.innerHTML='<img alt=""><p></p><button type="button" class="x" aria-label="Close">✕</button><button type="button" class="pv" aria-label="Previous image">←</button><button type="button" class="nx" aria-label="Next image">→</button>';document.body.appendChild(lb);
+ const im=lb.querySelector('img'),cap=lb.querySelector('p');let cur=0,last=null;
+ const show=i=>{cur=(i+zs.length)%zs.length;const s=zs[cur];im.src=s.currentSrc||s.src;im.alt=s.alt;const fc=s.closest('figure')?.querySelector('figcaption');cap.textContent=fc?fc.textContent:s.alt};
+ const open=i=>{last=document.activeElement;show(i);lb.classList.add('open');document.documentElement.style.overflow='hidden';lb.querySelector('.x').focus()};
+ const close=()=>{lb.classList.remove('open');document.documentElement.style.overflow='';last&&last.focus()};
+ zs.forEach((z,i)=>{z.classList.add('zoomable');z.tabIndex=0;z.setAttribute('role','button');z.addEventListener('click',()=>open(i));z.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}})});
+ lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=()=>show(cur-1);lb.querySelector('.nx').onclick=()=>show(cur+1);
+ lb.addEventListener('click',e=>{if(e.target===lb)close()});
+ addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);if(e.key==='Tab'){const b=[...lb.querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?-1:1)+b.length)%b.length].focus()}})}
 }

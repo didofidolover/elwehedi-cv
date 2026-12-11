@@ -12,7 +12,7 @@ const lc=$('.home-hero~.over .lan');if(lc){new IntersectionObserver((es,o)=>es.f
 
 // home intro: shutter rows leave in a staggered order
 const shut=$('.shut');
-if(shut){const d=[.18,.02,.3,.1,.24,0,.36,.14,.06,.28];shut.querySelectorAll('i').forEach((r,k)=>r.style.setProperty('--d',d[k]+'s'));setTimeout(()=>shut.remove(),3200)}
+if(shut){const d=[.18,.02,.3,.1,.24,0,.36,.14,.06,.28];shut.querySelectorAll('i').forEach((r,k)=>r.style.setProperty('--d',d[k]+'s'));setTimeout(()=>shut.remove(),1200)}
 
 // Unicorn Studio "Liquid" layer over the hero portrait (same scene as the Framer site)
 const us=$('.us');
@@ -43,9 +43,9 @@ $$('.grid2').forEach(g=>{if(g.querySelectorAll('.wc').length>2)g.classList.add('
 // custom cursor: red dot, grows into an arrow over projects
 const cu=$('.cur');
 if(cu&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM){let x=-99,y=-99,cx=-99,cy=-99;
- addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;cu.classList.add('on');cu.classList.toggle('big',!!e.target.closest('.wc,.uc,.row3 a'))},{passive:true});
+ addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;cu.classList.add('on');cu.classList.toggle('big',!!e.target.closest('.wc,.uc,.row3 a,.mfilm,.nextc'))},{passive:true});
  document.addEventListener('pointerleave',()=>cu.classList.remove('on'));
- addEventListener('scroll',()=>{const el=document.elementFromPoint(x,y);cu.classList.toggle('big',!!(el&&el.closest('.wc,.uc,.row3 a')))},{passive:true});
+ addEventListener('scroll',()=>{const el=document.elementFromPoint(x,y);cu.classList.toggle('big',!!(el&&el.closest('.wc,.uc,.row3 a,.mfilm,.nextc')))},{passive:true});
  (function f(){requestAnimationFrame(f);cx+=(x-cx)*.22;cy+=(y-cy)*.22;cu.style.transform=`translate(${cx}px,${cy}px)`})()}
 
 // reveal on scroll
@@ -89,7 +89,7 @@ if(ring){const it=[...ring.children],n=it.length,stage=ring.parentNode;let R,ang
  const lay=()=>{const w=it[0].offsetWidth;R=Math.round((w+28)/2/Math.tan(Math.PI/n));it.forEach((el,i)=>el.style.transform=`rotateY(${i*360/n}deg) translateZ(${-R}px)`)};lay();addEventListener('resize',lay);
  new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(stage);
  let dx=0,down=false,px=0;stage.addEventListener('pointerdown',e=>{down=true;px=e.clientX});addEventListener('pointerup',()=>down=false);
- stage.addEventListener('pointermove',e=>{if(down){dx+=(e.clientX-px)*.15;px=e.clientX}});
+ let moved=0;stage.addEventListener('pointerdown',()=>moved=0);stage.addEventListener('pointermove',e=>{if(down){dx+=(e.clientX-px)*.15;moved+=Math.abs(e.clientX-px);px=e.clientX}});stage.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true);
  (function f(){requestAnimationFrame(f);if(!vis)return;ang+=(RM?0:-.06)+dx*.1;dx*=.9;ring.style.transform=`translateZ(${R}px) rotateY(${ang}deg)`})();}
 
 // sliders
@@ -137,4 +137,38 @@ if(zs.length){const lb=document.createElement('div');lb.className='lb';lb.setAtt
  lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=()=>show(cur-1);lb.querySelector('.nx').onclick=()=>show(cur+1);
  lb.addEventListener('click',e=>{if(e.target===lb)close()});
  addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);if(e.key==='Tab'){const b=[...lb.querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?-1:1)+b.length)%b.length].focus()}})}
+
+// sticky header (U1): a slim copy of the header slides in after the hero
+const hdr=$('.hdr'),heroEl=$('.hero');
+if(hdr&&heroEl){const sb=hdr.cloneNode(true);sb.classList.add('sbar');sb.setAttribute('aria-label','Sticky navigation');
+ sb.querySelectorAll('[id]').forEach(el=>{el.id=el.id+'-s'});sb.querySelectorAll('[aria-controls]').forEach(el=>el.setAttribute('aria-controls',el.getAttribute('aria-controls')+'-s'));
+ const mb=sb.querySelector('.mbtn');if(mb)mb.addEventListener('click',()=>{const m=hdr.querySelector('.mbtn');m&&m.click()});
+ document.body.appendChild(sb);
+ sb.querySelectorAll('.dd').forEach(d=>{const b=d.querySelector('.ddb');b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});d.addEventListener('focusout',e=>{if(!d.contains(e.relatedTarget)){d.classList.remove('open');b.setAttribute('aria-expanded','false')}})});
+ let shown=false;const chk=()=>{const s=scrollY>heroEl.offsetHeight*.85;if(s!==shown){shown=s;sb.classList.toggle('show',s);sb.inert=!s}};chk();addEventListener('scroll',chk,{passive:true})}
+
+// selected work index: floating preview that follows the pointer
+const wi=$('.windex');
+if(wi&&matchMedia('(hover:hover) and (pointer:fine)').matches){const pv=document.createElement('div');pv.className='wprev';pv.innerHTML='<img alt="">';document.body.appendChild(pv);const pim=pv.querySelector('img');let tx=0,ty=0,cx=0,cy=0,run=false;
+ const loop=()=>{cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;pv.style.transform=`translate(${cx+24}px,${cy-120}px) scale(${pv.classList.contains('on')?1:.85})`;if(run)requestAnimationFrame(loop)};
+ wi.querySelectorAll('a').forEach(a=>{a.addEventListener('pointerenter',()=>{pim.src=a.dataset.img;pv.classList.add('on');if(!run){run=true;loop()}});a.addEventListener('pointerleave',()=>{pv.classList.remove('on')})});
+ wi.addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});wi.addEventListener('pointerleave',()=>{pv.classList.remove('on');setTimeout(()=>{if(!pv.classList.contains('on'))run=false},400)})}
+
+// copy email
+$$('.copy').forEach(b=>b.addEventListener('click',async()=>{const v=b.dataset.copy;let ok=false;try{await navigator.clipboard.writeText(v);ok=true}catch(e){}
+ if(!ok){location.href='mailto:'+v;return}const cp=b.querySelector('.cp');const t=cp?cp.textContent:'';b.classList.add('done');if(cp)cp.textContent='Copied';b.setAttribute('aria-label','Email copied');setTimeout(()=>{b.classList.remove('done');if(cp)cp.textContent=t;b.setAttribute('aria-label','Copy email address')},1800)}));
+
+// Dubai local time in the footer
+const dx=$('#dxb');if(dx){const t=()=>{dx.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'}).format(new Date())};t();setInterval(t,30000)}
+
+// videos: pause off-screen, respect reduced motion
+$$('video[autoplay]').forEach(v=>{if(RM){v.removeAttribute('autoplay');v.pause();v.controls=true;return}new IntersectionObserver(([e])=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()}).observe(v)});
+
+// cursor: grows over index rows and films too
+
+// event tracking: each tap loads a tiny /e-<event> page in a hidden frame, so it shows up in Cloudflare Web Analytics under that path
+const track=ev=>{try{const f=document.createElement('iframe');f.src='/e-'+ev;f.title='';f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.style.cssText='position:absolute;width:1px;height:1px;border:0;left:-9999px;top:-9999px';document.body.appendChild(f);setTimeout(()=>f.remove(),8000)}catch(e){}};
+document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';
+ if(/Hamdi-Elwehedi-CV\.pdf/.test(h))track('cv');else if(h.startsWith('tel:'))track('call');else if(/wa\.me/.test(h))track('whatsapp');else if(h.startsWith('mailto:'))track('email');else if(a.classList.contains('copy'))track('email-copy');else if(/youtu/.test(h))track('film')},true);
+$$('form.fm').forEach(f=>f.addEventListener('submit',()=>{if(f.querySelector('[aria-invalid="true"]'))return;track('form')}));
 }

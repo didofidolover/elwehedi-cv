@@ -175,4 +175,7 @@ $$('form.fm').forEach(f=>f.addEventListener('submit',()=>{if(f.querySelector('[a
 // recognition / courses tabs
 $$('.tabs[role=tablist]').forEach(tl=>{const tabs=[...tl.querySelectorAll('[role=tab]')];const sel=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;const pn=document.getElementById(x.getAttribute('aria-controls'));if(pn){pn.hidden=!on;if(on)pn.querySelectorAll('.rv').forEach(r=>r.classList.add('in'))}})};
  tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];sel(n);n.focus()}})})});
+
+// toolkit filter: highlight one group, dim the rest
+const tf=$('.tk-filt');if(tf){const gs=$$('.tkg');tf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.g;tf.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));gs.forEach(x=>{x.classList.toggle('dim',g!=='all'&&x.dataset.g!==g);x.classList.toggle('hl',g!=='all'&&x.dataset.g===g)});if(g!=='all'){const t=gs.find(x=>x.dataset.g===g);t&&t.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'})}})}
 }

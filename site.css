@@ -765,3 +765,33 @@ body:has(.home-hero)>.redbar{animation-duration:1.1s}
 @media(max-width:900px){.rg-head{grid-template-columns:1fr}.cc.feat{grid-column:auto}}
 @media(max-width:520px){.rg-stats{grid-template-columns:1fr 1fr 1fr}.rg-stats div{padding:12px}}
 .cinfo li::before{display:none!important;content:none!important}.cinfo li{padding-left:16px!important}
+/* toolkit v2 */
+.tk2{margin-top:60px}
+.tk-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.tk-head h3{font-size:clamp(40px,4.6vw,72px);letter-spacing:-.05em;line-height:1}
+.tk-head .lead{margin:0;max-width:520px}
+.tk-filt{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.tk-filt button{min-height:42px;padding:0 16px;border-radius:99px;border:1px solid var(--line2);background:transparent;color:var(--mut);font:inherit;font-size:14.5px;font-weight:500;cursor:pointer;transition:all .3s}
+.tk-filt button span{font-size:12px;opacity:.7;margin-left:4px}
+.tk-filt button:hover{color:var(--ink);border-color:var(--ink)}
+.tk-filt button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
+.tkg{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,var(--card2),var(--card));padding:22px;transition:opacity .35s,border-color .35s}
+.tkg.dim{opacity:.18}
+.tkg.hl{border-color:rgba(249,69,44,.5)}
+.tkg header{display:flex;align-items:center;justify-content:space-between}
+.tkg h4{font-size:22px;letter-spacing:-.03em}
+.tkg header span{font-size:12px;color:var(--mut);border:1px solid var(--line2);border-radius:99px;padding:3px 10px}
+.tkg>p{color:var(--mut);font-size:14px;margin-top:6px}
+.tkg ul{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.tkg li{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid var(--line);transition:border-color .3s,transform .4s var(--e)}
+.tkg li:hover{border-color:var(--line2);transform:translateY(-2px)}
+.tm{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:14px;letter-spacing:-.02em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.tkg li b{display:block;font-size:15px;font-weight:600;color:var(--ink)}
+.tkg li small{display:block;font-size:12.5px;color:var(--mut);line-height:1.35}
+.tk-extra{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:16px}
+.tkx{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card)}
+.tkx h4{font-size:18px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:8px 14px;border-radius:99px;border:1px solid var(--line2);font-size:13.5px;color:var(--ink2);background:rgba(255,255,255,.02)}
+@media(max-width:1000px){.tk-grid,.tk-extra,.tk-head{grid-template-columns:1fr}}
